@@ -66,7 +66,7 @@
       color: white;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       white-space: nowrap;
     }
 
@@ -103,11 +103,11 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 8px 14px;
-      flex-wrap: wrap;
+      gap: 7px;
+      flex-wrap: nowrap;
       white-space: nowrap;
       min-width: 0;
-      flex: 1 1 700px;
+      flex: 0 1 auto;
     }
 
     nav a {
@@ -190,7 +190,7 @@
 
     .nav-cta {
       background: var(--teal);
-      padding: 9px 12px;
+      padding: 7px 8px;
       border-radius: 5px;
     }
 
@@ -202,7 +202,7 @@
     .advisor-login {
       border: 1px solid var(--gold);
       color: #F0D9A7;
-      padding: 8px 11px;
+      padding: 7px 8px;
       border-radius: 5px;
       font-size: 15px;
     }
@@ -729,17 +729,21 @@
       [id] { scroll-margin-top: 145px; }
       .hero { padding: 46px 0 70px; }
       .nav {
-        min-height: auto;
-        padding: 16px 0 13px;
-        flex-direction: column;
-        gap: 10px;
+        min-height: 82px;
+        padding: 12px 0;
+        flex-direction: row;
+        gap: 8px;
       }
+      .brand-wordmark { font-size: 21px; }
+      .tagline { font-size: 8px; letter-spacing: 1.2px; }
       nav {
-        width: 100%;
-        justify-content: center;
-        gap: 10px 22px;
-        flex-wrap: wrap;
+        width: auto;
+        justify-content: flex-end;
+        gap: 7px;
+        flex-wrap: nowrap;
       }
+      nav a, .nav-dropdown-toggle { font-size: 15px; }
+      .advisor-login { padding: 6px 7px; }
       .nav-dropdown { display: inline-flex; }
       .nav-submenu { top: 100%; left: 50%; transform: translateX(-50%); }
       .cards { grid-template-columns: 1fr 1fr; }
