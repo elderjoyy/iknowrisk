@@ -14,9 +14,9 @@
 </head>
 <body>
 <header><a href="/">IKNOWRISK</a> <span style="font-weight:400"> | Corporate Risk Analyzer</span></header>
-<section class="hero"><div class="wrap"><p style="letter-spacing:2px;font-weight:700;color:#e4c98f">CORPORATE FINANCIAL RISK & PROTECTION REVIEW</p><h1>Understand what could put your business under financial pressure.</h1><p>Use your company figures to create a preliminary risk overview, identify potential funding gaps and prepare for a focused protection discussion with IKNOWRISK.</p><p><strong>Confidentiality:</strong> This first-stage tool processes figures entered here in your browser. Selected files are not sent to IKNOWRISK or stored online by this page. It does not automatically read PDF or Excel documents; please enter the relevant figures from your statements below.</p></div></section>
+<section class="hero"><div class="wrap"><p style="letter-spacing:2px;font-weight:700;color:#e4c98f">CORPORATE FINANCIAL RISK & PROTECTION REVIEW</p><h1>Understand what could put your business under financial pressure.</h1><p>Use your company figures to create a preliminary risk overview, identify potential funding gaps and prepare for a focused protection discussion with IKNOWRISK.</p><p><strong>Confidentiality:</strong> This first-stage tool processes figures entered here in your browser. Your original statement stays on your device. This page reads supported PDF, Excel and CSV files in your browser. Check every extracted figure before using the report. If you opened this page through a private advisor link, the analysis (not the original file) can be sent securely to that advisor.</p></div></section>
 <main class="wrap section">
-<div class="panel"><h2>1. Financial statements</h2><p>Keep your latest Profit &amp; Loss statement and Balance Sheet handy. You may select documents for your own reference; the assessment uses the figures you enter in the fields.</p><div class="upload"><label for="docs"><strong>Select financial statement files (optional)</strong></label><br><input id="docs" type="file" multiple accept=".pdf,.xlsx,.xls,.csv"><p class="help" id="fileNames">Files remain in your browser session; this page does not upload or extract their contents.</p></div>
+<div class="panel"><h2>1. Financial statements</h2><p>Keep your latest Profit &amp; Loss statement and Balance Sheet handy. You may select documents for your own reference; the assessment uses the figures you enter in the fields.</p><div class="upload"><label for="docs"><strong>Select a financial statement (PDF, Excel or CSV)</strong></label><br><input id="docs" type="file" accept=".pdf,.xlsx,.xls,.csv"><p class="help" id="fileNames">The file is read in your browser only. The original file is not uploaded.</p></div><p id="extractStatus" class="help" role="status">Choose a statement to automatically read figures. Scanned PDFs may need manual entry.</p><p id="uploadFeedback" class="help" role="status"></p>
 <div class="grid" style="margin-top:20px">
 <div class="field"><label>Company / business name</label><input id="company" placeholder="Optional"></div>
 <div class="field"><label>Industry / business type</label><input id="industry" placeholder="e.g. manufacturing, services, trading"></div>
@@ -46,10 +46,63 @@
 <div class="actions"><button class="btn" id="analyze">Generate preliminary risk report</button><button class="btn secondary" id="reset" type="button">Clear entries</button></div>
 <div class="result" id="result"><h2>IKNOWRISK Corporate Risk Analyzer — Preliminary Report</h2><p id="reportIntro"></p><div class="metrics"><div class="metric"><small>Estimated monthly operating expense</small><strong id="monthly"></strong></div><div class="metric"><small>Illustrative reserve for disruption</small><strong id="reserve"></strong></div><div class="metric"><small>Potential funding gap after cash &amp; existing BI cover</small><strong id="gap"></strong></div></div><h3 style="color:var(--navy)">Areas for review</h3><div id="risks"></div><h3 style="color:var(--navy)">Suggested next steps</h3><ul id="nextsteps"></ul><p class="help">This is an indicative screening report based only on the figures and answers provided. It is not an audit, solvency opinion, underwriting decision, insurance recommendation or guarantee of cover. Reserve estimates are simplified and may omit taxes, working-capital needs, recovery costs, policy limits, exclusions and other exposures. Actual insurance needs and suitability require a detailed discussion, policy review and assessment by appropriately authorised professionals.</p><button class="btn" onclick="window.print()">Print / Save report as PDF</button><a class="btn secondary" href="/#contact">Request an IKNOWRISK corporate review</a></div>
 </main><footer>IKNOWRISK | Know More. Protect Better. | Preliminary educational and advisory assessment. Insurance placement and advice are subject to applicable authorisations and regulations.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
+function parseMoney(raw,multiplier){if(raw==null)return null;let s=String(raw).trim(),neg=/^\(.*\)$/.test(s)||/^-/.test(s);s=s.replace(/[₹,\s()]/g,"").replace(/^-/,"");if(!/^\d+(?:\.\d+)?$/.test(s))return null;let n=Number(s)*(multiplier||1);return neg?-n:n;}
+function detectStatementScale(text){const t=String(text||"").toLowerCase();if(/\b(crores?|cr)\b/.test(t))return {multiplier:10000000,label:"Crores",confidence:"medium",reason:"Crore wording detected; check document header and line context"};if(/\b(lakhs?|lacs?)\b/.test(t))return {multiplier:100000,label:"Lakhs",confidence:"medium",reason:"Lakh wording detected; check document header and line context"};if(/\b(thousands?|000s?)\b/.test(t))return {multiplier:1000,label:"Thousands",confidence:"medium",reason:"Thousand wording detected; check document header and line context"};return {multiplier:1,label:"Rupees (assumed)",confidence:"low",reason:"No clear scale found; confirm whether values are rupees, thousands, lakhs or crores"};}
+function analyzeStatementText(text){
+ const source=String(text||""),t=source.replace(/\s+/g," "),scale=detectStatementScale(source);
+ const fields={turnover:null,operating_expenses:null,operating_profit:null,total_debt:null,annual_repayment:null,cash_reserves:null,receivables:null,inventory:null,fixed_assets:null,net_worth:null,profit_before_tax:null,profit_after_tax:null,interest_expense:null},confidence={},source_matches={};
+ const patterns={turnover:[/revenue from operations[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i,/total revenue[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i,/net sales[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i,/sales[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i],operating_profit:[/profit from operations[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i,/operating profit[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i,/ebitda[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i],operating_expenses:[/total expenses[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i,/operating expenses[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i],total_debt:[/total borrowings[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i,/total debt[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i,/borrowings[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i,/long.?term borrowings[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i],cash_reserves:[/cash and cash equivalents[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i,/cash and bank balances[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i,/cash balance[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i],receivables:[/trade receivables[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i,/sundry debtors[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i],inventory:[/inventories[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i,/stock in trade[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i],fixed_assets:[/property plant and equipment[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i,/fixed assets[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i],net_worth:[/total equity[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i,/shareholders funds[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i,/net worth[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i],profit_before_tax:[/profit before tax[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i,/pbt[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i],profit_after_tax:[/profit after tax[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i,/profit for the year[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i,/pat[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i],interest_expense:[/finance costs[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i,/interest expense[^\d₹]{0,80}([₹]?[\d,]+(?:\.\d+)?)/i]};
+ for(const [key,rxs] of Object.entries(patterns)){for(const rx of rxs){const m=t.match(rx);if(m){fields[key]=parseMoney(m[1],scale.multiplier);confidence[key]={level:scale.confidence==="medium"?"medium":"low",score:scale.confidence==="medium"?0.65:0.4,note:"Pattern match only; verify line item, scale and year column"};source_matches[key]=m[0];break;}}}
+ if(fields.operating_expenses===null&&fields.turnover!==null&&fields.operating_profit!==null){fields.operating_expenses=fields.turnover-fields.operating_profit;confidence.operating_expenses={level:"low",score:0.3,note:"Calculated as turnover less operating profit; not directly extracted"};}
+ const missing=Object.entries(fields).filter(([k,v])=>v===null).map(([k])=>k),report={title:"Preliminary Corporate Financial Risk Indicators",status:"Automated screening only — advisor must confirm extracted figures",unit_scale:scale.label,unit_scale_confidence:scale.confidence,unit_scale_note:scale.reason,field_confidence:confidence,missing_fields:missing,findings:[],checks:[],limitations:["Unit scale detection scans text and may mistake a note or narrative for the statement's reporting unit. Confirm the header and amount scale manually.","Pattern extraction is not accounting-aware and can misread comparative-year columns, subtotals, table order or line labels.","Scanned/image-only PDFs are not OCR-read. If text is blank or sparse, request a searchable PDF or advisor review.","This is not an audit, solvency opinion, actuarial calculation or final insurance advice.","Financial statements alone do not establish key-person, workforce, liability, interruption or every insurance need."]};
+ if(fields.turnover&&fields.operating_profit!==null){const margin=fields.operating_profit/fields.turnover*100;report.findings.push({label:"Operating margin",value:margin.toFixed(1)+"%",level:margin<5?"attention":"review",meaning:margin<5?"Operating profit appears thin compared with sales; revenue decline or cost increases could pressure cash flow.":"Confirm operating profit definition and compare multiple years."});}
+ if(fields.total_debt!==null&&fields.operating_profit!==null){const ratio=fields.operating_profit>0?fields.total_debt/fields.operating_profit:null;report.findings.push({label:"Debt compared with operating profit",value:ratio===null?"Not meaningful":ratio.toFixed(2)+"x",level:ratio===null?"attention":ratio>4?"high_review":"review",meaning:"Rough screening ratio only; not a lender covenant or repayment-capacity conclusion."});}
+ if(fields.cash_reserves!==null&&fields.operating_expenses!==null&&fields.operating_expenses>0){const months=fields.cash_reserves/(fields.operating_expenses/12);report.findings.push({label:"Cash cover of operating expenses",value:months.toFixed(1)+" months",level:months<2?"high_review":months<6?"attention":"review",meaning:"Simple cash-to-average-expenses estimate; excludes restricted cash, debt service, working capital and timing."});}
+ if(fields.receivables!==null&&fields.turnover>0){report.findings.push({label:"Receivables compared with annual sales",value:(fields.receivables/fields.turnover*365).toFixed(0)+" days (rough)",level:"review",meaning:"Rough proxy only; proper debtor days use credit sales and average receivables."});}
+ if(fields.net_worth!==null&&fields.total_debt!==null){report.findings.push({label:"Debt compared with reported equity",value:fields.net_worth>0?(fields.total_debt/fields.net_worth).toFixed(2)+"x":"Equity zero/negative",level:fields.net_worth<=0?"high_review":"review",meaning:"Check balance-sheet completeness, debt classification and related-party balances."});}
+ report.checks=["Verify extracted figures against statement pages and confirm ₹ / thousands / lakhs / crores scale","Confirm financial year, standalone/consolidated basis and comparative-year column","Review at least 3 years of results and cash-flow statement if available","Ask about debt maturity, loan covenants, guarantees and major customer/supplier dependence","Ask about key-person dependence, workforce, existing insurance, claims and business recovery time","Only after verification, assess protection options and product suitability"];return {fields,report,confidence,source_matches};
+}
+
 const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);
-document.getElementById('docs').addEventListener('change',e=>{document.getElementById('fileNames').textContent=e.target.files.length?[...e.target.files].map(f=>f.name).join(', ')+' — selected locally; contents are not extracted.':'No files selected.'});
-document.getElementById('analyze').addEventListener('click',()=>{
+let selectedStatement=null;
+async function extractSelectedStatement(file){
+ const status=document.getElementById('extractStatus');
+ selectedStatement=file; window.iknowriskExtraction=null;
+ if(!file){status.textContent='Choose a statement to automatically read figures.';return;}
+ if(file.size>10*1024*1024){status.textContent='File is over 10 MB. Choose a smaller statement.';return;}
+ status.textContent='Reading the statement in your browser…';
+ let extracted='';
+ try{
+  if(/\\.(xlsx|xls|csv)$/i.test(file.name)){
+   if(!window.XLSX)throw new Error('Excel reader did not load. Please refresh and try again.');
+   const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
+   extracted=wb.SheetNames.map(n=>XLSX.utils.sheet_to_csv(wb.Sheets[n])).join('\\n').slice(0,180000);
+  }else if(/\\.pdf$/i.test(file.name)){
+   if(!window.pdfjsLib)throw new Error('PDF reader did not load. Please refresh and try again.');
+   pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+   const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+   for(let i=1;i<=Math.min(pdf.numPages,30);i++){const page=await pdf.getPage(i),content=await page.getTextContent();extracted+=content.items.map(x=>x.str).join(' ')+'\\n';}
+   extracted=extracted.slice(0,180000);
+  }else throw new Error('Please choose a PDF, Excel or CSV file.');
+ }catch(err){status.textContent=err.message+' You can still enter figures manually.';return;}
+ const analysis=analyzeStatementText(extracted);window.iknowriskExtraction={text:extracted,analysis,file};
+ const map={turnover:'turnover',operating_expenses:'expenses',operating_profit:'profit',total_debt:'debt',annual_repayment:'repay',cash_reserves:'cash',receivables:'receivables',inventory:'stock',fixed_assets:'assets'};
+ let filled=0,low=[];
+ for(const [source,target] of Object.entries(map)){
+  const value=analysis.fields[source],el=document.getElementById(target);
+  if(value!==null&&Number.isFinite(value)){el.value=Math.max(0,value);filled++;if((analysis.confidence[source]||{}).level==='low')low.push(target);}
+ }
+ const missing=Object.entries(map).filter(([source])=>analysis.fields[source]===null).map(([,target])=>target);
+ status.textContent=filled+' figure(s) found and filled in. Please check each value against the statement. '+(missing.length?'Still missing: '+missing.join(', ')+'. ':'')+(low.length?'Low-confidence readings: '+low.join(', ')+'. ':'')+'Amount scale detected: '+analysis.report.unit_scale+' ('+analysis.report.unit_scale_confidence+' confidence).';
+}
+document.getElementById('docs').addEventListener('change',async e=>{
+ const file=e.target.files[0];document.getElementById('fileNames').textContent=file?file.name+' — read locally in this browser.':'No file selected.';
+ await extractSelectedStatement(file);
+});
+document.getElementById('analyze').addEventListener('click',async()=>{
 const ids=['turnover','expenses','profit','debt','repay','cash','receivables','stock','assets','months','bi','keycover'];let v={};
 for(const id of ids){const el=document.getElementById(id);if(el.value.trim()===''||!Number.isFinite(Number(el.value))||Number(el.value)<0){el.focus();alert('Please enter a valid zero or positive value in every financial field.');return;}v[id]=Number(el.value);}
 if(v.turnover===0||v.months<1||v.months>36){alert('Turnover must be above zero and recovery period must be 1–36 months.');return;}
@@ -70,8 +123,29 @@ document.getElementById('monthly').textContent=money(monthly);document.getElemen
 document.getElementById('risks').innerHTML=riskItems.map(x=>'<div class="risk">'+x.replace(/</g,'&lt;')+'</div>').join('');
 const steps=['Confirm the financial figures and the company’s actual monthly essential cash commitments.','Review existing policies, insured values, policy limits, exclusions, waiting periods and renewal dates.','Discuss recovery timelines, available credit, supplier/customer alternatives and emergency reserves.','Review suitable business interruption, property, liability, key-person, loan and employee protection options with IKNOWRISK, where relevant.','For ownership, tax or legal structures, coordinate with the company’s tax and legal professionals.'];
 document.getElementById('nextsteps').innerHTML=steps.map(x=>'<li>'+x+'</li>').join('');
+
+const uploadToken=new URLSearchParams(location.search).get('upload')||'';
+if(uploadToken&&selectedStatement&&window.iknowriskExtraction){
+ const feedback=document.getElementById('uploadFeedback');feedback.textContent='Sending the checked figures and report securely to your assigned IKNOWRISK advisor…';
+ try{
+  const f=selectedStatement,ex=window.iknowriskExtraction,data=new FormData();
+  data.append('original_name',f.name);data.append('content_type',f.type||'application/octet-stream');data.append('byte_size',String(f.size));
+  data.append('sha256',Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join(''));
+  data.append('extracted_text',ex.text);data.append('extraction_status',ex.text.trim()?'extracted':'needs_review');
+  data.append('extracted_fields_json',JSON.stringify(ex.analysis.fields));
+  data.append('preliminary_report_json',JSON.stringify({extraction:ex.analysis.report,company:document.getElementById('company').value,industry:document.getElementById('industry').value,manual_inputs:v,screening:{monthly_operating_expense:monthly,illustrative_reserve:reserve,potential_funding_gap:gap,risk_items:riskItems}}));
+  const response=await fetch('/advisor-login/api/corporate-public-upload',{method:'POST',headers:{'x-corporate-upload-token':uploadToken},body:data});
+  const result=await response.json();if(!response.ok)throw new Error(result.error||'Secure submission failed.');
+  feedback.textContent='Submitted securely to your assigned advisor. Your original statement was not uploaded or stored. The advisor will verify the figures.';
+ }catch(err){feedback.textContent='Report generated on this device, but secure submission did not complete: '+err.message+' Please contact your advisor for a fresh private link.';}
+}else if(uploadToken){
+ document.getElementById('uploadFeedback').textContent='No statement file was selected. Your report is available locally; upload a statement to submit it to your advisor.';
+}else{
+ document.getElementById('uploadFeedback').textContent='Your report was generated in this browser only. To send it to an advisor, request a private upload link from IKNOWRISK. No financial figures or original files have been sent.';
+}
+
 document.getElementById('result').classList.add('show');document.getElementById('result').scrollIntoView({behavior:'smooth'});
 });
-document.getElementById('reset').addEventListener('click',()=>{document.querySelectorAll('input').forEach(el=>{if(el.type==='checkbox')el.checked=false;else if(el.type==='file')el.value='';else if(el.id==='months')el.value='6';else if(el.id==='bi'||el.id==='keycover')el.value='0';else el.value='';});document.getElementById('fileNames').textContent='Files remain in your browser session; this page does not upload or extract their contents.';document.getElementById('result').classList.remove('show');});
+document.getElementById('reset').addEventListener('click',()=>{document.querySelectorAll('input').forEach(el=>{if(el.type==='checkbox')el.checked=false;else if(el.type==='file')el.value='';else if(el.id==='months')el.value='6';else if(el.id==='bi'||el.id==='keycover')el.value='0';else el.value='';});document.getElementById('fileNames').textContent='The file is read in your browser only. The original file is not uploaded.';document.getElementById('extractStatus').textContent='Choose a statement to automatically read figures. Scanned PDFs may need manual entry.';document.getElementById('uploadFeedback').textContent='';selectedStatement=null;window.iknowriskExtraction=null;document.getElementById('result').classList.remove('show');});
 </script>
 </body></html>
