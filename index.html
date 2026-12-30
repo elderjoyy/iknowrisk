@@ -872,6 +872,28 @@
       .contact-form-grid { grid-template-columns: 1fr; gap: 14px; }
       .contact-submit { width: 100%; white-space: normal; }
     }
+
+    /* Business-owner financial resilience education */
+    .business-resilience { background: #FFFFFF; }
+    .business-resilience .risk-intro { max-width: 820px; margin: 0 auto 36px; text-align: center; }
+    .business-resilience .risk-intro p { margin-top: 14px; }
+    .business-resilience .risk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .business-resilience .risk-card { background: #F4F7F9; border: 1px solid #E2E9EF; border-top: 3px solid var(--teal); border-radius: 9px; padding: 25px; }
+    .business-resilience .risk-card h3 { color: var(--navy); font-size: 19px; margin-bottom: 9px; }
+    .business-resilience .risk-card p { font-size: 14px; }
+    .business-resilience .resilience-check { max-width: 900px; margin: 42px auto 0; padding: 30px; background: #F4F7F9; border: 1px solid #E2E9EF; border-radius: 12px; }
+    .business-resilience .resilience-check h3 { color: var(--navy); font-size: 24px; margin-bottom: 9px; }
+    .business-resilience .resilience-check > p { margin-bottom: 20px; }
+    .business-resilience .resilience-question { display: flex; align-items: flex-start; gap: 12px; padding: 13px 15px; margin: 10px 0; background: #FFFFFF; border: 1px solid #E2E9EF; border-radius: 7px; }
+    .business-resilience .resilience-question input { width: 18px; height: 18px; margin-top: 4px; flex: 0 0 auto; accent-color: var(--teal); }
+    .business-resilience .resilience-question label { color: var(--navy); font-size: 14px; font-weight: 600; cursor: pointer; }
+    .business-resilience .resilience-result { display: none; margin-top: 20px; padding: 18px; background: #E8F4F1; border-left: 4px solid var(--teal); border-radius: 7px; color: var(--navy); }
+    .business-resilience .resilience-result.visible { display: block; }
+    .business-resilience .resilience-disclaimer { margin-top: 15px; font-size: 12px; color: #68798A; }
+    .business-resilience .resilience-cta { margin-top: 35px; padding: 30px; border-radius: 10px; background: var(--navy); color: #FFFFFF; text-align: center; }
+    .business-resilience .resilience-cta h3 { color: #E4C98F; font-size: 25px; margin-bottom: 10px; }
+    .business-resilience .resilience-cta p { max-width: 740px; margin: 0 auto 20px; color: #E0E9EF; }
+    @media (max-width: 768px) { .business-resilience .risk-grid { grid-template-columns: 1fr; } .business-resilience .resilience-check { padding: 22px; } }
   </style>
 </head>
 
@@ -1454,6 +1476,43 @@
     </div>
   </section>
 
+
+  <section class="business-resilience" id="business-resilience">
+    <div class="container">
+      <div class="risk-intro">
+        <div class="eyebrow" style="color:#087F70">For business owners and directors</div>
+        <h2 style="color:var(--navy);font-size:clamp(29px,3vw,39px);line-height:1.22">You Built the Business. Have You Protected Its Value?</h2>
+        <p>A profitable business can still be vulnerable if a key person is suddenly unavailable, revenue is interrupted, or recovery funding is difficult to access. These are practical continuity questions—not predictions of failure.</p>
+        <p><strong>Planning early gives you more choices. Waiting until a disruption can narrow them.</strong></p>
+      </div>
+      <div class="risk-grid">
+        <article class="risk-card"><h3>Key-person dependency</h3><p>If an owner, director or specialist becomes unavailable, who can keep decisions, customer relationships and operations moving?</p></article>
+        <article class="risk-card"><h3>Revenue interruption</h3><p>How long could the business meet salaries, rent, loan payments and other fixed costs if collections or sales slowed sharply?</p></article>
+        <article class="risk-card"><h3>Customer or supplier concentration</h3><p>Would the loss of a major customer, supplier or business relationship put working capital or delivery commitments under pressure?</p></article>
+        <article class="risk-card"><h3>Unexpected recovery costs</h3><p>After a serious disruption, is there a realistic plan for repairs, replacement, temporary operations and restarting business?</p></article>
+        <article class="risk-card"><h3>Ownership and succession</h3><p>Are business continuity, family expectations, ownership transition and the future role of key people discussed and documented?</p></article>
+        <article class="risk-card"><h3>Protection and funding review</h3><p>Have you reviewed relevant insurance, emergency liquidity and long-term funding arrangements with qualified professionals?</p></article>
+      </div>
+      <div class="resilience-check">
+        <h3>A quick Business Resilience Reflection</h3>
+        <p>Mark the areas where your business already has a documented plan or a recent review. This is a private, on-page reflection; your selections are not sent or stored.</p>
+        <div class="resilience-question"><input type="checkbox" id="br1"><label for="br1">We have a continuity plan if an owner or key person becomes unavailable.</label></div>
+        <div class="resilience-question"><input type="checkbox" id="br2"><label for="br2">We have estimated how long we can cover fixed costs during a revenue interruption.</label></div>
+        <div class="resilience-question"><input type="checkbox" id="br3"><label for="br3">We have identified major customer, supplier and operational dependencies.</label></div>
+        <div class="resilience-question"><input type="checkbox" id="br4"><label for="br4">We know what recovery funding and liquidity could be needed after a major disruption.</label></div>
+        <div class="resilience-question"><input type="checkbox" id="br5"><label for="br5">Our insurance and risk-transfer arrangements have been reviewed against current business needs.</label></div>
+        <div class="resilience-question"><input type="checkbox" id="br6"><label for="br6">We have discussed succession, ownership transition and long-term financial planning.</label></div>
+        <div class="calculator-actions"><button class="button button-primary" type="button" id="reviewBusinessResilience">Review my planning topics</button></div>
+        <div class="resilience-result" id="businessResilienceResult" aria-live="polite"><h4 id="businessResilienceTitle"></h4><p id="businessResilienceText"></p></div>
+        <p class="resilience-disclaimer">This reflection is educational only. It is not a business audit, risk rating, solvency assessment, insurance recommendation or financial advice. It does not assess the adequacy of your business's plans or cover.</p>
+      </div>
+      <div class="resilience-cta">
+        <h3>Build the Business. Protect Its Value. Plan Its Legacy.</h3>
+        <p>Explore practical continuity and long-term financial planning—including relevant insurance and key-person considerations—with a confidential, no-obligation discussion. Any tax treatment, policy values, benefits or suitability depend on the exact arrangement and current law and should be verified with your CA and authorised insurance professional.</p>
+        <a class="button button-primary" href="#contact">Request a confidential discussion</a>
+      </div>
+    </div>
+  </section>
   <section class="soft-section" id="for-corporates">
     <div class="container">
       <div class="section-heading">
@@ -2133,6 +2192,22 @@
       status.textContent = "Thank you. Your enquiry has been sent from this page. Please check your email for an acknowledgement. If you do not receive one, please contact IKNOWRISK using the contact details published on this website.";
       status.style.color = "#087F65";
       status.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  })();
+</script>
+
+
+<script>
+  (function () {
+    const button = document.getElementById("reviewBusinessResilience");
+    if (!button) return;
+    button.addEventListener("click", function () {
+      const ids = ["br1", "br2", "br3", "br4", "br5", "br6"];
+      const reviewed = ids.filter(id => document.getElementById(id).checked).length;
+      const left = ids.length - reviewed;
+      document.getElementById("businessResilienceTitle").textContent = left === 0 ? "You have reviewed all six planning topics" : left + " planning topic" + (left === 1 ? "" : "s") + " may deserve further attention";
+      document.getElementById("businessResilienceText").textContent = left === 0 ? "You have marked each topic as reviewed. Consider checking the plans periodically as your business changes." : "You marked " + reviewed + " of 6 topics as having a plan or recent review. Use the remaining topics as prompts for a structured discussion with your management team and professional advisers.";
+      document.getElementById("businessResilienceResult").classList.add("visible");
     });
   })();
 </script>
