@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IKNOWRISK Corporate Risk Analyzer</title>
+<meta name="description" content="Preliminary corporate financial risk and protection assessment by IKNOWRISK.">
+<style>
+:root{--navy:#102B46;--teal:#087F70;--gold:#C6A66B;--light:#F4F7F9;--text:#405164;--line:#DCE5EB}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Arial,sans-serif;color:var(--text);background:#fff}header{background:var(--navy);color:white;padding:17px 5%}header a{color:white;text-decoration:none;font-weight:800;letter-spacing:1px}.wrap{max-width:1000px;width:92%;margin:auto}.hero{background:linear-gradient(115deg,#102B46,#176B67);color:white;padding:48px 0}.hero h1{font-size:clamp(30px,4vw,46px);line-height:1.15;margin:0 0 15px}.hero p{max-width:760px;color:#e3edf1}.section{padding:35px 0}.panel{border:1px solid var(--line);border-radius:12px;padding:25px;margin:20px 0;background:white}.panel h2{color:var(--navy);margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field label{display:block;font-weight:700;color:var(--navy);font-size:14px;margin-bottom:6px}.field input,.field select{width:100%;padding:12px;border:1px solid #bdcbd5;border-radius:6px;font:inherit}.help{font-size:12px;color:#697b8b}.upload{background:#f2f7f6;border:1px dashed var(--teal);padding:18px;border-radius:8px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checks label{display:flex;gap:10px;padding:12px;border:1px solid var(--line);border-radius:7px}.btn{display:inline-block;border:0;background:var(--teal);color:white;padding:13px 20px;border-radius:6px;font-weight:700;cursor:pointer;margin:7px 8px 0 0}.btn.secondary{background:var(--navy)}.result{display:none;background:#edf6f2;border:1px solid #b9d9cb;border-radius:10px;padding:24px;margin-top:24px}.result.show{display:block}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{background:white;border:1px solid var(--line);border-radius:8px;padding:16px}.metric small{display:block;color:#667989}.metric strong{display:block;color:var(--teal);font-size:24px}.risk{padding:12px;margin:10px 0;background:white;border-left:4px solid var(--gold)}footer{background:#0B2035;color:#c5d1dc;padding:24px 5%;font-size:13px}a{color:var(--teal)}@media(max-width:650px){.grid,.checks,.metrics{grid-template-columns:1fr}.panel{padding:18px}}
+@media print{header,.hero .btn,.actions,footer,.upload{display:none!important}.result{display:block!important}.panel{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><a href="/">IKNOWRISK</a> <span style="font-weight:400"> | Corporate Risk Analyzer</span></header>
+<section class="hero"><div class="wrap"><p style="letter-spacing:2px;font-weight:700;color:#e4c98f">CORPORATE FINANCIAL RISK & PROTECTION REVIEW</p><h1>Understand what could put your business under financial pressure.</h1><p>Use your company figures to create a preliminary risk overview, identify potential funding gaps and prepare for a focused protection discussion with IKNOWRISK.</p><p><strong>Confidentiality:</strong> This first-stage tool processes figures entered here in your browser. Selected files are not sent to IKNOWRISK or stored online by this page. It does not automatically read PDF or Excel documents; please enter the relevant figures from your statements below.</p></div></section>
+<main class="wrap section">
+<div class="panel"><h2>1. Financial statements</h2><p>Keep your latest Profit &amp; Loss statement and Balance Sheet handy. You may select documents for your own reference; the assessment uses the figures you enter in the fields.</p><div class="upload"><label for="docs"><strong>Select financial statement files (optional)</strong></label><br><input id="docs" type="file" multiple accept=".pdf,.xlsx,.xls,.csv"><p class="help" id="fileNames">Files remain in your browser session; this page does not upload or extract their contents.</p></div>
+<div class="grid" style="margin-top:20px">
+<div class="field"><label>Company / business name</label><input id="company" placeholder="Optional"></div>
+<div class="field"><label>Industry / business type</label><input id="industry" placeholder="e.g. manufacturing, services, trading"></div>
+<div class="field"><label>Annual turnover (₹)</label><input id="turnover" type="number" min="0" required></div>
+<div class="field"><label>Annual operating expenses (₹)</label><input id="expenses" type="number" min="0" required></div>
+<div class="field"><label>Annual operating profit / EBITDA (₹)</label><input id="profit" type="number" min="0" required></div>
+<div class="field"><label>Total outstanding loans (₹)</label><input id="debt" type="number" min="0" required></div>
+<div class="field"><label>Annual loan repayments / interest commitment (₹)</label><input id="repay" type="number" min="0" required></div>
+<div class="field"><label>Cash and readily available reserves (₹)</label><input id="cash" type="number" min="0" required></div>
+<div class="field"><label>Receivables / money owed to company (₹)</label><input id="receivables" type="number" min="0" required></div>
+<div class="field"><label>Inventory / stock (₹)</label><input id="stock" type="number" min="0" required></div>
+<div class="field"><label>Fixed assets / machinery / property (₹)</label><input id="assets" type="number" min="0" required></div>
+<div class="field"><label>Estimated disruption recovery period (months)</label><input id="months" type="number" min="1" max="36" value="6" required></div>
+<div class="field"><label>Existing business interruption cover (₹, if known)</label><input id="bi" type="number" min="0" value="0" required></div>
+<div class="field"><label>Existing key-person / promoter life cover (₹, if known)</label><input id="keycover" type="number" min="0" value="0" required></div>
+</div></div>
+<div class="panel"><h2>2. Business risk questions</h2><p>Select any areas that apply. These help shape the discussion; they are not a formal risk rating.</p><div class="checks">
+<label><input type="checkbox" id="ownerRisk"> Business depends heavily on owner / promoter</label>
+<label><input type="checkbox" id="keyRisk"> One or two key employees are difficult to replace</label>
+<label><input type="checkbox" id="customerRisk"> High dependence on a few major customers</label>
+<label><input type="checkbox" id="assetRisk"> Important property, machinery or stock needs review</label>
+<label><input type="checkbox" id="liabilityRisk"> Employee, product or third-party liability exposure</label>
+<label><input type="checkbox" id="successionRisk"> Succession / ownership continuity not fully planned</label>
+<label><input type="checkbox" id="employeeRisk"> Employee health, life or accident benefits need review</label>
+<label><input type="checkbox" id="policyRisk"> Existing policies not recently reviewed</label>
+</div></div>
+<div class="actions"><button class="btn" id="analyze">Generate preliminary risk report</button><button class="btn secondary" id="reset" type="button">Clear entries</button></div>
+<div class="result" id="result"><h2>IKNOWRISK Corporate Risk Analyzer — Preliminary Report</h2><p id="reportIntro"></p><div class="metrics"><div class="metric"><small>Estimated monthly operating expense</small><strong id="monthly"></strong></div><div class="metric"><small>Illustrative reserve for disruption</small><strong id="reserve"></strong></div><div class="metric"><small>Potential funding gap after cash &amp; existing BI cover</small><strong id="gap"></strong></div></div><h3 style="color:var(--navy)">Areas for review</h3><div id="risks"></div><h3 style="color:var(--navy)">Suggested next steps</h3><ul id="nextsteps"></ul><p class="help">This is an indicative screening report based only on the figures and answers provided. It is not an audit, solvency opinion, underwriting decision, insurance recommendation or guarantee of cover. Reserve estimates are simplified and may omit taxes, working-capital needs, recovery costs, policy limits, exclusions and other exposures. Actual insurance needs and suitability require a detailed discussion, policy review and assessment by appropriately authorised professionals.</p><button class="btn" onclick="window.print()">Print / Save report as PDF</button><a class="btn secondary" href="/#contact">Request an IKNOWRISK corporate review</a></div>
+</main><footer>IKNOWRISK | Know More. Protect Better. | Preliminary educational and advisory assessment. Insurance placement and advice are subject to applicable authorisations and regulations.</footer>
+<script>
+const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);
+document.getElementById('docs').addEventListener('change',e=>{document.getElementById('fileNames').textContent=e.target.files.length?[...e.target.files].map(f=>f.name).join(', ')+' — selected locally; contents are not extracted.':'No files selected.'});
+document.getElementById('analyze').addEventListener('click',()=>{
+const ids=['turnover','expenses','profit','debt','repay','cash','receivables','stock','assets','months','bi','keycover'];let v={};
+for(const id of ids){const el=document.getElementById(id);if(el.value.trim()===''||!Number.isFinite(Number(el.value))||Number(el.value)<0){el.focus();alert('Please enter a valid zero or positive value in every financial field.');return;}v[id]=Number(el.value);}
+if(v.turnover===0||v.months<1||v.months>36){alert('Turnover must be above zero and recovery period must be 1–36 months.');return;}
+const monthly=v.expenses/12, reserve=monthly*v.months, gap=Math.max(0,reserve-v.cash-v.bi);
+const riskItems=[];
+if(v.cash<monthly*3)riskItems.push('Available cash reserves appear below three months of entered operating expenses. Review liquidity and emergency funding options.');
+if(v.repay>v.profit)riskItems.push('Entered annual loan repayment / interest commitments exceed annual operating profit. Review debt service and cash-flow resilience.');
+if(v.debt>v.profit*3&&v.profit>0)riskItems.push('Outstanding debt is more than three times entered annual operating profit. Review borrowing concentration and repayment contingencies.');
+if(gap>0)riskItems.push('Illustrative disruption reserve exceeds cash reserves and existing business interruption cover by '+money(gap)+'. This is a funding gap estimate, not an insurance sum assured.');
+if(v.receivables>v.cash*2)riskItems.push('Receivables are more than twice available cash. Review collection delays, customer concentration and working-capital pressure.');
+if(v.turnover>0&&v.profit/v.turnover<0.05)riskItems.push('Entered operating profit margin is below 5%. Consider sensitivity to cost increases, customer loss or sales disruption.');
+const checks=['ownerRisk','keyRisk','customerRisk','assetRisk','liabilityRisk','successionRisk','employeeRisk','policyRisk'];
+const labels=['Owner / promoter dependency and key-person protection','Replacement and continuity plan for key employees','Customer concentration and cash-flow resilience','Property, machinery, stock and appropriate asset insurance','Liability exposures and relevant liability cover','Ownership, succession and business continuity planning','Employee health, life and accident benefits','Review of existing policies, coverage, limits and exclusions'];
+checks.forEach((id,i)=>{if(document.getElementById(id).checked)riskItems.push(labels[i]+' needs a focused review.');});
+if(!riskItems.length)riskItems.push('No risk flags were triggered by this simple screening. This does not establish that the business is adequately protected; review assumptions, existing policies and operational exposures.');
+document.getElementById('reportIntro').textContent='Preliminary assessment for '+(document.getElementById('company').value||'the company')+(document.getElementById('industry').value?' ('+document.getElementById('industry').value+')':'')+'. Figures are user-entered and should be checked against current accounts.';
+document.getElementById('monthly').textContent=money(monthly);document.getElementById('reserve').textContent=money(reserve);document.getElementById('gap').textContent=money(gap);
+document.getElementById('risks').innerHTML=riskItems.map(x=>'<div class="risk">'+x.replace(/</g,'&lt;')+'</div>').join('');
+const steps=['Confirm the financial figures and the company’s actual monthly essential cash commitments.','Review existing policies, insured values, policy limits, exclusions, waiting periods and renewal dates.','Discuss recovery timelines, available credit, supplier/customer alternatives and emergency reserves.','Review suitable business interruption, property, liability, key-person, loan and employee protection options with IKNOWRISK, where relevant.','For ownership, tax or legal structures, coordinate with the company’s tax and legal professionals.'];
+document.getElementById('nextsteps').innerHTML=steps.map(x=>'<li>'+x+'</li>').join('');
+document.getElementById('result').classList.add('show');document.getElementById('result').scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('reset').addEventListener('click',()=>{document.querySelectorAll('input').forEach(el=>{if(el.type==='checkbox')el.checked=false;else if(el.type==='file')el.value='';else if(el.id==='months')el.value='6';else if(el.id==='bi'||el.id==='keycover')el.value='0';else el.value='';});document.getElementById('fileNames').textContent='Files remain in your browser session; this page does not upload or extract their contents.';document.getElementById('result').classList.remove('show');});
+</script>
+</body></html>
