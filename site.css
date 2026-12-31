@@ -19,3 +19,7 @@
 #menuPanel .sub a{padding:11px 14px!important}
 #menuPanel .chev{font-size:15px!important;font-weight:600!important;line-height:1.45!important}
 @media(max-width:760px){#menuPanel.panel{right:4%;top:66px;width:92vw;max-height:calc(100vh - 85px)}}
+
+/* Shared hamburger panel, always hidden until toggled; consistent menu typography */
+#menuPanel.panel{display:none;position:absolute;right:max(4%,calc((100% - 1160px)/2));top:74px;width:min(430px,92vw);max-height:calc(100vh - 100px);overflow:auto;flex-direction:column;align-items:stretch;gap:0;flex-wrap:nowrap;white-space:normal;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 70px #081c1540;padding:14px;z-index:110}
+#menuPanel.panel.open{display:flex!important}#menuPanel a,#menuPanel button,#menuPanel .sub a{font-family:Inter,"Segoe UI",Arial,sans-serif!important;font-size:15px!important;font-weight:600!important;line-height:1.45!important;letter-spacing:0!important;white-space:normal!important}#menuPanel a,#menuPanel button{display:block;width:100%;text-align:left;padding:13px 15px;color:var(--forest);background:transparent;border:0;border-radius:10px;cursor:pointer}#menuPanel .sub{display:none;padding:5px 0 8px 18px;border-left:2px solid #dcebe2;margin:0 0 5px 12px}#menuPanel .sub.open{display:block!important}#menuPanel .sub a{padding:11px 14px!important}#menuPanel .chev{font-size:15px!important;font-weight:600!important;line-height:1.45!important}@media(max-width:760px){#menuPanel.panel{right:4%;top:66px;width:92vw;max-height:calc(100vh - 85px)}}
