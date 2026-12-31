@@ -934,6 +934,13 @@
     #mainNavigation .nav-submenu a{font-size:15px!important;font-weight:600!important;line-height:1.45!important;padding:11px 14px!important;color:#123d32!important}
     @media(max-width:768px){#mainNavigation{right:4%;width:92vw;max-height:calc(100vh - 85px)}.mobile-menu-toggle{display:flex!important}}
 
+  
+    /* Ensure the all-in-one hamburger menu actually opens after the desktop-wide menu override */
+    #mainNavigation.mobile-open{display:flex!important}
+    #mainNavigation.mobile-open .nav-submenu.open{display:block!important}
+    .mobile-menu-toggle{display:flex!important}
+    @media(min-width:769px){#mainNavigation.mobile-open{display:flex!important;position:absolute;top:calc(100% - 1px);right:5%;width:min(430px,90vw);max-height:calc(100vh - 105px);overflow:auto;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:12px!important;background:#fff;border:1px solid #e1e9e4;border-radius:16px;box-shadow:0 24px 70px #081c1540;z-index:50}#mainNavigation.mobile-open>a,#mainNavigation.mobile-open .nav-dropdown-toggle{color:#123d32!important;font-size:15px!important;line-height:1.45!important;padding:13px 15px!important}#mainNavigation.mobile-open .nav-submenu{position:static;transform:none;box-shadow:none;border:0;width:100%;padding:4px 0 8px 18px}#mainNavigation.mobile-open .nav-submenu.open{display:block!important}}
+
   </style>
 </head>
 
