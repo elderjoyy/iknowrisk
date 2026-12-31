@@ -894,6 +894,32 @@
     .business-resilience .resilience-cta h3 { color: #E4C98F; font-size: 25px; margin-bottom: 10px; }
     .business-resilience .resilience-cta p { max-width: 740px; margin: 0 auto 20px; color: #E0E9EF; }
     @media (max-width: 768px) { .business-resilience .risk-grid { grid-template-columns: 1fr; } .business-resilience .resilience-check { padding: 22px; } }
+  
+    /* IKNOWRISK unified modern design system — applies to every section */
+    :root{--navy:#123D32;--teal:#16815D;--gold:#C5A45A;--light:#F4F7F3;--white:#FFFFFF;--text:#202B28}
+    body{font-family:Inter,"Segoe UI",Arial,Helvetica,sans-serif;color:#202B28;background:#fff;line-height:1.68}
+    header{background:rgba(18,61,50,.98);box-shadow:0 4px 20px rgba(16,43,38,.12)}
+    .hero,.cta,.contact-cta,.section-cta{background:radial-gradient(ellipse at 82% 15%,#28755b80 0,transparent 40%),linear-gradient(115deg,#123D32,#194E42 62%,#1C6552)!important;color:#fff}
+    .hero{padding:60px 0 65px}
+    .hero h1,.hero h2,.hero p{color:#fff}
+    h1,h2,h3{letter-spacing:-.35px}
+    h1{font-size:clamp(35px,5.2vw,64px);line-height:1.12}
+    h2{font-size:clamp(26px,3.2vw,39px);line-height:1.22;color:#123D32}
+    h3{color:#123D32}
+    .eyebrow,.hero .eyebrow{color:#D8C18B;letter-spacing:1.8px}
+    .section,.content-section{padding-top:48px;padding-bottom:48px}
+    .card,.tool-card,.feature-card,.info-card,.risk-card,.calculator-card{border:1px solid #E1E9E4;border-radius:16px;background:#fff;box-shadow:0 7px 24px rgba(18,61,50,.045);transition:transform .2s,box-shadow .2s,border-color .2s}
+    .card:hover,.tool-card:hover,.feature-card:hover,.info-card:hover,.risk-card:hover,.calculator-card:hover{transform:translateY(-3px);box-shadow:0 15px 35px rgba(18,61,50,.09);border-color:#B9D5C5}
+    .btn,button.primary,.primary-button,.submit-button{background:#16815D;border-radius:10px}
+    .btn:hover,button.primary:hover,.primary-button:hover,.submit-button:hover{background:#0E6D4D}
+    input,select,textarea{border:1px solid #CBD8D0;border-radius:8px;padding:11px 12px}
+    input:focus,select:focus,textarea:focus{outline:2px solid #16815D40;border-color:#16815D}
+    .soft,.light-section,.alternate-section{background:#F4F7F3}
+    footer{background:#102B24;color:#D3E0D7}
+    footer a{color:#D5E5D9}
+    .disclaimer{border-color:#ffffff20;color:#B5C8BC}
+    @media(max-width:760px){.hero{padding:43px 0 48px}.section,.content-section{padding-top:35px;padding-bottom:35px}}
+
   </style>
 </head>
 
@@ -901,7 +927,7 @@
 
 <header>
   <div class="container nav">
-    <a href="#" class="brand">
+    <a href="/" class="brand" aria-label="IKNOWRISK home">
       <img class="brand-mark" src="/favicon.png" alt="">
       <span class="brand-copy">
         <span class="brand-wordmark">IKNOW<span>RISK</span></span>
@@ -913,7 +939,7 @@
       <span></span><span></span><span></span>
     </button>
     <nav id="mainNavigation" aria-label="Main navigation">
-      <a href="#">Home</a>
+      <a href="/">Home</a>
       <div class="nav-dropdown">
         <button type="button" class="nav-dropdown-toggle" id="insuranceMenuToggle" aria-expanded="false" aria-controls="insuranceSubmenu">
           Insurance <span class="dropdown-chevron" aria-hidden="true">▾</span>
