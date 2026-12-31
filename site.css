@@ -3,3 +3,8 @@
 #menuPanel a,#menuPanel button,#menuPanel .sub a{font-family:inherit!important;font-size:15px!important;font-weight:600!important;line-height:1.45!important;letter-spacing:0!important;}
 #menuPanel .sub a{font-weight:600!important;padding:11px 14px!important;}
 #menuPanel .chev{font-family:inherit!important;font-size:15px!important;font-weight:600!important;line-height:1.45!important;}
+
+/* Keep every main and nested navigation item visually equal */
+#menuPanel a,#menuPanel button,#menuPanel .sub a{font-family:inherit!important;font-size:15px!important;font-weight:600!important;line-height:1.45!important;letter-spacing:0!important;}
+#menuPanel .sub a{padding:11px 14px!important;}
+#menuPanel .chev{font-size:15px!important;font-weight:600!important;line-height:1.45!important;}
